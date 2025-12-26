@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Waste Reduction Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍽️ Food Waste Reduction & Food Security Platform</h1>
+    <p>Track surplus food • Donate efficiently • Feed the needy • Analyze impact</p>
+</header>
+
+<nav>
+    <button onclick="showSection('admin')">Admin</button>
+    <button onclick="showSection('donor')">Food Donor</button>
+    <button onclick="showSection('recipient')">Recipient Organization</button>
+    <button onclick="showSection('analyst')">Data Analyst</button>
+</nav>
+
+
+<section id="admin" class="active">
+    <div class="card">
+        <h2>👨‍💼 Admin Dashboard</h2>
+        <p>Manage platform content and monitor activities.</p>
+
+        <div class="stats">
+            <div class="stat-box">Total Donations<br><span id="adminDonations">0</span></div>
+            <div class="stat-box">Active Donors<br>12</div>
+            <div class="stat-box">Recipient Organizations<br>8</div>
+        </div>
+    </div>
+</section>
+
+
+<section id="donor">
+    <div class="card">
+        <h2>🥗 Food Donor</h2>
+        <input type="text" id="foodName" placeholder="Food Item Name">
+        <input type="number" id="foodQty" placeholder="Quantity (kg)">
+        <textarea id="foodDesc" placeholder="Description"></textarea>
+        <button class="action-btn" onclick="addDonation()">Donate Food</button>
+        <div class="list" id="donationList"></div>
+    </div>
+</section>
+
+
+<section id="recipient">
+    <div class="card">
+        <h2>🤝 Recipient Organization</h2>
+        <input type="text" id="requestFood" placeholder="Requested Food">
+        <input type="number" id="requestQty" placeholder="Quantity Needed (kg)">
+        <button class="action-btn" onclick="requestDonation()">Request Food</button>
+        <div class="list" id="requestList"></div>
+    </div>
+</section>
+
+
+<section id="analyst">
+    <div class="card">
+        <h2>📊 Data Analyst</h2>
+        <p>Analyze food waste trends and impact.</p>
+
+        <div class="stats">
+            <div class="stat-box">Total Food Donated (kg)<br><span id="totalKg">0</span></div>
+            <div class="stat-box">Requests Fulfilled<br><span id="fulfilled">0</span></div>
+            <div class="stat-box">Waste Reduced (%)<br>65%</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    🌍 Together we can reduce food waste and improve food security
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
